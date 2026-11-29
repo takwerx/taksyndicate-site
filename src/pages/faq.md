@@ -30,8 +30,8 @@ TAK makes its biggest impact with dismounted resource tracking and collaboration
 
 | Platform | TAK clients |
 |---|---|
-| Android | ATAK |
-| iOS | iTAK, TAK Aware |
+| Android | ATAK, [CloudTAK](/cloudtak/#mobile) |
+| iOS | iTAK, TAK Aware, [CloudTAK](/cloudtak/#mobile) |
 | Windows | WinTAK |
 | Windows & Linux | TAKX |
 | Browser | WebTAK, [CloudTAK](https://github.com/dfpc-coe/CloudTAK) |
@@ -52,14 +52,16 @@ The Play Store version does not come bundled with a few plugins that the version
 
 Third-party plugins are typically available directly from their developer or integrator. The free [TAKwerx Market](/plugins/takwerx-market/) plugin lists the [TAKwerx plugins](/plugins/) and listed community plugins inside ATAK, installs the build that matches your ATAK version, and keeps them updated.
 
-### Where can I get iTAK and TAK Aware?
+### Where can I get iTAK, TAK Aware and CloudTAK mobile?
 
 iTAK can be downloaded from the [Apple App Store](https://apps.apple.com/us/app/itak/id1561656396).
 
 TAK Aware, an iOS TAK client from Flight Tactics, is also on the [Apple App Store](https://apps.apple.com/us/app/tak-aware/id6738631659).
 
+CloudTAK, the open-source TAK client from the State of Colorado (DFPC), is free on the [Apple App Store](https://apps.apple.com/us/app/cloudtak/id6773467848) and [Google Play](https://play.google.com/store/apps/details?id=io.cloudtak.app). It connects to a CloudTAK server run by your agency, and the same server also serves the browser client. See the [CloudTAK page](/cloudtak/) for its plugins and ETLs.
 
-iOS TAK clients don't have a plugin architecture, so they are limited to the capabilities built into the core application.
+
+iTAK and TAK Aware don't have a plugin architecture, so they are limited to the capabilities built into the core application.
 
 ### Can I run TAK on a watch?
 

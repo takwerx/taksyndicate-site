@@ -26,17 +26,31 @@ const initials = (n) => n.split(/[\s/()-]+/).filter((w) => /^[A-Za-z0-9]/.test(w
 const month = (iso) => iso && new Date(iso).toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
 const shortHref = (h) => h.replace(/^https:\/\//, '').replace(/\/blob\/[^/]+\//, '/');
 ---
-<Base title="CloudTAK" description="Community plugins and ETLs for CloudTAK, the TAK client that runs in a browser: weather, search and rescue planning, drones, trackers, CAD, cameras and more. Free, with the source on GitHub.">
+<Base title="CloudTAK" description="Community plugins and ETLs for CloudTAK, the TAK client for the browser, iPhone, iPad and Android: weather, search and rescue planning, drones, trackers, CAD, cameras and more. Free, with the source on GitHub.">
   <main id="main">
     <div class="wrap">
       <div class="page-head">
         <h1>CloudTAK</h1>
-        <p><a href="https://github.com/dfpc-coe/CloudTAK">CloudTAK</a> is the TAK client that runs in a browser, built in the open by the State of Colorado’s DFPC Center of Excellence. This page collects what the community builds for it: <strong>plugins</strong> that add tools to the map, and <strong>ETLs</strong> that bring outside data in. {plugins.length + etls.length} projects from {developers} developers, free, with the source on GitHub.</p>
+        <p><a href="https://github.com/dfpc-coe/CloudTAK">CloudTAK</a> is the TAK client for the browser, iPhone, iPad and Android, built in the open by the State of Colorado’s DFPC Center of Excellence. This page collects what the community builds for it: <strong>plugins</strong> that add tools to the map, and <strong>ETLs</strong> that bring outside data in. {plugins.length + etls.length} projects from {developers} developers, free, with the source on GitHub.</p>
         <nav class="ct-jump" aria-label="On this page">
           <a href="#plugins">Plugins <span>{plugins.length}</span></a>
           <a href="#etls">ETLs <span>{etls.length}</span></a>
         </nav>
       </div>
+
+      <section class="market" id="mobile">
+        <div class="market-body">
+          <span class="repo-tag">New · iOS and Android</span>
+          <h2>CloudTAK on your phone</h2>
+          <p>CloudTAK now has free mobile apps from the State of Colorado (DFPC) for iPhone, iPad and Android. The app is a client for a CloudTAK server: on first launch, pick your agency from <strong>Known Providers</strong> or type the server address your administrator gives you, then log in with your TAK Server credentials. You get the same map, chat, missions, video and data packages as the web client, and your location keeps sharing in the background. The apps are open source (GNU AGPL v3), in the same <a href="https://github.com/dfpc-coe/CloudTAK">CloudTAK repository</a>.</p>
+          <div class="dl-row">
+            <a class="btn btn-primary" href="https://apps.apple.com/us/app/cloudtak/id6773467848">App Store (iOS 15+)</a>
+            <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=io.cloudtak.app">Google Play</a>
+            <a class="btn btn-ghost" href="https://docs.cloudtak.io/user/">CloudTAK user guide</a>
+            <a class="btn btn-ghost" href="https://cloudtak.io/">cloudtak.io</a>
+          </div>
+        </div>
+      </section>
 
       <!-- ===== Plugins ===== -->
       <h2 class="section-title" id="plugins"><b>01</b> Plugins</h2>
