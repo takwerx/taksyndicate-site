@@ -15,10 +15,10 @@
   ],
   "vars": {
     "SHIELD_TO": "thetaksyndicate@gmail.com",
-    // TAKwerx support payments (worker/support.js): "off" or "live". Set "live" only after AJ approves.
-    "STRIPE_MODE": "off",
+    // TAKwerx support payments (worker/support.js): "off" or "live". "off" closes checkout.
+    "STRIPE_MODE": "live",
     // Customer Portal login link from Stripe, https://billing.stripe.com/p/login/... (not a secret)
-    "STRIPE_PORTAL_URL": ""
+    "STRIPE_PORTAL_URL": "https://billing.stripe.com/p/login/7sY7sN3DS58l44s6S29EI00"
   },
   // Cloudflare Email Routing. This binding can only send to this one verified address.
   "send_email": [
