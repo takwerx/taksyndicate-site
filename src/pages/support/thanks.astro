@@ -1,0 +1,50 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base title="Thank you" description="Confirmation page for TAKwerx support.">
+  <main id="main">
+    <div class="wrap thx">
+      <img src="/brand/takcoffee.webp" alt="A latte with the TAK shield in the foam" width="150" height="150" />
+      <h1 id="thx-title">Your payment</h1>
+      <p id="thx-text" role="status">Your email receipt from Stripe is the confirmation of your payment.</p>
+      <p id="thx-monthly" hidden>To stop at any time, go to <a href="/cancel">thetaksyndicate.org/cancel</a> and enter the email you used at checkout.</p>
+      <p class="thx-links"><a class="btn btn-ghost" href="/takwerx/">TAKwerx projects</a> <a class="btn btn-ghost" href="/support/">Support page</a></p>
+    </div>
+  </main>
+
+  <script>
+    const title = document.getElementById('thx-title')!;
+    const text = document.getElementById('thx-text')!;
+    const id = new URLSearchParams(location.search).get('session_id');
+    if (id) {
+      const fallback = text.textContent;
+      text.textContent = 'Checking your payment…';
+      fetch(`/api/support/status?session_id=${encodeURIComponent(id)}`)
+        .then((r) => r.json())
+        .then((s) => {
+          if (!s.ok) throw new Error();
+          if (s.state === 'open') {
+            title.textContent = 'Payment not finished';
+            text.textContent = 'This checkout is not complete, and you were not charged. You can try again from the support page.';
+            return;
+          }
+          const what = `${s.amount}${s.monthly ? ' a month' : ''}`;
+          title.textContent = 'Thank you';
+          text.textContent = s.state === 'processing'
+            ? `Your ${what} contribution is processing. Your bank can take a few days to complete it.`
+            : `Your ${what} contribution was received. It helps keep TAKwerx software free for the TAK community.`;
+          document.getElementById('thx-monthly')!.hidden = !s.monthly;
+        })
+        .catch(() => { text.textContent = fallback; });
+    }
+  </script>
+
+  <style>
+    .thx { max-width: 620px; text-align: center; }
+    .thx img { width: 150px; height: 150px; border-radius: 50%; }
+    .thx h1 { font-family: var(--display); text-transform: uppercase; font-size: clamp(2.3rem, 6vw, 3.4rem); line-height: 1; margin: 22px 0 14px; }
+    .thx p { color: var(--muted); }
+    #thx-monthly a { color: var(--accent-2); }
+    .thx-links { margin-top: 30px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  </style>
+</Base>

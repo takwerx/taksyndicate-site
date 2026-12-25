@@ -36,6 +36,7 @@ const htmlFiles = files.filter((f) => f.endsWith('.html'));
 const PAGES = [
   '', 'faq', 'infra-tak', 'takwerx', 'plugins', 'cloudtak', 'community', 'geospatial-video',
   'uas', 'links', 'shields', 'atak-terminal', 'atlas-mdm', 'who-is-using-tak',
+  'support', 'support/thanks',
 ];
 for (const p of PAGES) {
   const f = p ? `${p}/index.html` : 'index.html';
@@ -91,6 +92,7 @@ for (const f of htmlFiles) {
   for (const m of html.matchAll(/\b(?:href|src)="(\/[^"#?]*)(?:[?#][^"]*)?"/g)) {
     const target = decodeURIComponent(m[1]);
     if (target.startsWith('//')) continue;
+    if (target.startsWith('/api/')) continue; // answered by the Worker, not a file
     linkCount++;
     const clean = target.replace(/^\//, '');
     const ok = clean === '' || fileSet.has(clean) || fileSet.has(`${clean.replace(/\/$/, '')}/index.html`) || redirected(target);

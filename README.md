@@ -80,6 +80,31 @@ Every push to `main` deploys to the live site. `.github/workflows/deploy.yml` al
 `public/_redirects` keeps the old Google Sites URLs working (for example `/tak-server` goes to
 `/infra-tak/`, `/tools` goes to `/takwerx/`). `public/_headers` sets response headers.
 
+## Support page (Stripe)
+
+`/support/` takes voluntary one-time and monthly support. The form posts to `worker/support.js`,
+which checks the amount and sends the visitor to Stripe Checkout. There is no database and no
+webhook: a payment unlocks nothing, and Stripe keeps the records and sends the receipts.
+
+| Setting | Where | Value |
+|---|---|---|
+| `STRIPE_SECRET_KEY` | Worker secret | A Stripe restricted key with write access to Checkout Sessions |
+| `STRIPE_MODE` | `wrangler.jsonc` vars | `off` or `live` (`test` on the staging Worker). It must match the key, or checkout stays closed |
+| `STRIPE_PORTAL_URL` | `wrangler.jsonc` vars | The Customer Portal login link, where supporters cancel. `/cancel` goes there |
+
+- Tests: `node --test worker/support.test.mjs` (no key needed; the PR check runs them).
+- Try it with Stripe test cards: put `STRIPE_MODE=test` and `STRIPE_SECRET_KEY=rk_test_...` in
+  `.dev.vars` (git ignores it), then run `npx astro build && npx wrangler dev`. For a phone, use the
+  staging Worker (`wrangler.staging.jsonc`).
+- GitHub Sponsors: when GitHub approves the account, set `GITHUB_SPONSORS` to `true` in
+  `src/pages/support/index.astro` and add `github: takwerx` to `FUNDING.yml` in `takwerx/.github`.
+
+Button for any TAKwerx README:
+
+```md
+[![Support TAKwerx](https://www.thetaksyndicate.org/brand/support-takwerx.svg)](https://www.thetaksyndicate.org/support/)
+```
+
 ## Images
 
 Images are in `public/images/` (WebP where possible); Links-page logos are in

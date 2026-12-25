@@ -42,6 +42,7 @@ An **advocacy** site for the Team Awareness Kit. Nothing is for sale.
 | `src/pages/community.astro` | GitHub TAK (Community TAK Projects), built from private repo takwerx/community-tak-projects via `scripts/sync-community.mjs` (needs `COMMUNITY_TOKEN`) |
 | `src/pages/shields.astro` | Shields |
 | `src/pages/atak-terminal.astro` | ATAK Terminal |
+| `src/pages/support/` | Support TAKwerx (coffee page) and its thank-you page. Not in the top menu. Payments: `worker/support.js`, see README |
 
 Top menu items: `src/components/Nav.astro`. Shared layout and the site notice bar: `src/layouts/Base.astro`.
 The menu collapses to the hamburger at 1200px wide. The full header needs about 1186px (13 items); if you add a menu item, measure again.

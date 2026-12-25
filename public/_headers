@@ -15,3 +15,7 @@
 
 /manuals/*
   Cache-Control: public, max-age=3600
+
+/support/thanks/*
+  X-Robots-Tag: noindex
+  Referrer-Policy: no-referrer

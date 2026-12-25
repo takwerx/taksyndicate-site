@@ -7,6 +7,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "build:staging": "node scripts/staging-data.mjs && astro build",
     "sync:plugins": "node scripts/sync-plugins.mjs",
     "sync:community": "node scripts/sync-community.mjs && node scripts/community-avatars.mjs",
     "sync:cloudtak": "node scripts/sync-cloudtak.mjs",

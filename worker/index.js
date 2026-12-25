@@ -12,6 +12,7 @@
 // wrangler.jsonc, so this endpoint cannot be used to mail anyone else.
 
 import { EmailMessage } from 'cloudflare:email';
+import { handleSupport } from './support.js';
 
 const SITE_HOSTS = ['www.thetaksyndicate.org', 'thetaksyndicate.org'];
 const MAIL_FROM = 'shields@thetaksyndicate.org';
@@ -22,6 +23,7 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname === '/api/shield-submit') return submitShield(request, env);
+    if (url.pathname.startsWith('/api/support/')) return handleSupport(request, env);
     if (url.pathname.startsWith('/api/')) return json({ ok: false, error: 'Not found.' }, 404);
     return env.ASSETS.fetch(request);
   },
