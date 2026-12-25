@@ -63,7 +63,7 @@ async function checkout(request, env, url) {
   if (monthly) {
     body.set('line_items[0][price_data][recurring][interval]', 'month');
     body.set('subscription_data[metadata][source]', 'support-page');
-    body.set('custom_text[submit][message]', `You will be charged ${dollars} today and every month until you cancel. Cancel at any time from ${url.host}/support. This is voluntary developer support, not a tax-deductible donation.`);
+    body.set('custom_text[submit][message]', `You will be charged ${dollars} today and every month until you cancel. To cancel at any time, go to ${url.host}/cancel. This is voluntary developer support, not a tax-deductible donation.`);
   } else {
     body.set('submit_type', 'pay');
     body.set('payment_intent_data[description]', 'TAKwerx developer support');

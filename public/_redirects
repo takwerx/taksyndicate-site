@@ -1,3 +1,6 @@
+# Short link for monthly supporters (Stripe Customer Portal)
+/cancel /api/support/manage 302
+/cancel/ /api/support/manage 302
 # Old Google Sites install guides — content now lives on GitHub
 /tak-server            /infra-tak/   301
 /tak-server/*          /infra-tak/   301

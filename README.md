@@ -90,7 +90,7 @@ webhook: a payment unlocks nothing, and Stripe keeps the records and sends the r
 |---|---|---|
 | `STRIPE_SECRET_KEY` | Worker secret | A Stripe restricted key with write access to Checkout Sessions |
 | `STRIPE_MODE` | `wrangler.jsonc` vars | `off` or `live` (`test` on the staging Worker). It must match the key, or checkout stays closed |
-| `STRIPE_PORTAL_URL` | `wrangler.jsonc` vars | The Customer Portal login link, where supporters cancel |
+| `STRIPE_PORTAL_URL` | `wrangler.jsonc` vars | The Customer Portal login link, where supporters cancel. `/cancel` goes there |
 
 - Tests: `node --test worker/support.test.mjs` (no key needed; the PR check runs them).
 - Try it with Stripe test cards: put `STRIPE_MODE=test` and `STRIPE_SECRET_KEY=rk_test_...` in
