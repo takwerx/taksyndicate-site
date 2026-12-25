@@ -1,7 +1,7 @@
 {
   // Test copy of the site, for Stripe test mode. It has its own Worker and a workers.dev address,
-  // and it never touches the live domain. Deploy by hand:
-  //   npx astro build && npx wrangler deploy -c wrangler.staging.jsonc
+  // and it never touches the live domain. Cloudflare builds it from GitHub, or by hand:
+  //   npm run build:staging && npx wrangler deploy -c wrangler.staging.jsonc
   //   npx wrangler secret put STRIPE_SECRET_KEY -c wrangler.staging.jsonc   (test key only)
   "name": "taksyndicate-site-staging",
   "compatibility_date": "2026-08-23",
@@ -15,7 +15,7 @@
   "vars": {
     "STRIPE_MODE": "test",
     // Test-mode Customer Portal login link, https://billing.stripe.com/p/login/test_...
-    "STRIPE_PORTAL_URL": ""
+    "STRIPE_PORTAL_URL": "https://billing.stripe.com/p/login/test_4gM00l3wf2JL6isarQcfK00"
   },
   "ratelimits": [
     { "name": "SUPPORT_LIMIT", "namespace_id": "1003", "simple": { "limit": 20, "period": 60 } }
