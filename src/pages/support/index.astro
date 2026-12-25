@@ -1,0 +1,163 @@
+---
+import Base from '../../layouts/Base.astro';
+
+// Set to true only after GitHub approves the Sponsors account.
+const GITHUB_SPONSORS = false;
+
+// Keep in line with PRESETS, MIN_CENTS and MAX_CENTS in worker/support.js.
+const presets = [
+  { usd: 5, label: '1 coffee' },
+  { usd: 15, label: '3 coffees' },
+  { usd: 25, label: '5 coffees' },
+];
+---
+<Base title="Support TAKwerx" description="Buy TAKwerx a coffee. Voluntary one-time or monthly support for free, open-source TAK software.">
+  <main id="main">
+    <div class="wrap sup">
+      <div class="sup-intro">
+        <img src="/brand/takcoffee.webp" alt="A latte with the TAK shield in the foam" width="180" height="180" />
+        <h1>Buy me a coffee</h1>
+        <p>Enjoy using TAKwerx software? If you find my projects useful, consider buying me a coffee to support continued development.</p>
+        <p>Your support helps fund software development, hosting, testing infrastructure, hardware and new capabilities for the TAK community.</p>
+        <p>Every contribution is appreciated, but never required.</p>
+      </div>
+
+      <form class="sup-form" method="post" action="/api/support/checkout">
+        <p class="sup-notice" id="sup-notice" role="status" hidden></p>
+
+        <fieldset class="sup-seg">
+          <legend>How often</legend>
+          <label><input type="radio" name="frequency" value="once" checked /><span>One time</span></label>
+          <label><input type="radio" name="frequency" value="monthly" /><span>Monthly</span></label>
+        </fieldset>
+
+        <fieldset class="sup-amounts">
+          <legend>Amount (USD)</legend>
+          {presets.map((p, i) => (
+            <label>
+              <input type="radio" name="amount" value={String(p.usd)} checked={i === 0} />
+              <span><b>${p.usd}</b>{p.label}</span>
+            </label>
+          ))}
+          <label>
+            <input type="radio" name="amount" value="custom" />
+            <span><b>Other</b>Your amount</span>
+          </label>
+        </fieldset>
+
+        <div class="sup-custom">
+          <label for="custom-amount">Your amount, $1 to $500</label>
+          <div class="sup-money">
+            <span aria-hidden="true">$</span>
+            <input id="custom-amount" name="custom_amount" type="text" inputmode="decimal" autocomplete="off" maxlength="6" placeholder="10" />
+          </div>
+        </div>
+
+        <button class="btn btn-primary sup-go" type="submit">Continue to checkout</button>
+
+        <p class="sup-terms sup-monthly">Charged today and every month until you cancel. <a href="/api/support/manage">Cancel at any time</a> with the email you used at checkout.</p>
+        <p class="sup-terms">Secure checkout by Stripe. No account needed. This is voluntary support for free software, not a tax-deductible donation, and it does not unlock features.</p>
+      </form>
+
+      <p class="sup-more">
+        <a href="/api/support/manage">Manage or cancel monthly support</a>
+        {GITHUB_SPONSORS && <a href="https://github.com/sponsors/takwerx">Support through GitHub Sponsors</a>}
+        <a href="/takwerx/">See the TAKwerx projects</a>
+      </p>
+    </div>
+  </main>
+
+  <script>
+    const form = document.querySelector<HTMLFormElement>('.sup-form')!;
+    const go = form.querySelector<HTMLButtonElement>('.sup-go')!;
+    const custom = form.querySelector<HTMLInputElement>('#custom-amount')!;
+    const notice = document.getElementById('sup-notice')!;
+    const value = (name: string) => String(new FormData(form).get(name) || '');
+
+    const messages: Record<string, string> = {
+      canceled: 'Checkout was canceled. You were not charged.',
+      amount: 'Enter an amount from $1 to $500, for example 10 or 7.50.',
+      busy: 'Too many tries. Wait a minute and try again.',
+      unavailable: 'Checkout is not available now. You were not charged. Try again later.',
+      portal: 'The page to manage monthly support is not available now. Try again later.',
+    };
+    function show(key: string) {
+      notice.textContent = messages[key] || '';
+      notice.hidden = !messages[key];
+    }
+
+    function customOk() {
+      const v = custom.value.trim();
+      return /^\d{1,6}(\.\d{1,2})?$/.test(v) && Number(v) >= 1 && Number(v) <= 500;
+    }
+    function update() {
+      const isCustom = value('amount') === 'custom';
+      const amount = isCustom ? (customOk() ? custom.value.trim() : '') : value('amount');
+      go.textContent = amount ? `Support $${amount}${value('frequency') === 'monthly' ? ' a month' : ''}` : 'Continue to checkout';
+    }
+
+    form.addEventListener('change', (e) => {
+      if ((e.target as HTMLInputElement).value === 'custom') custom.focus();
+      update();
+    });
+    form.addEventListener('input', update);
+    form.addEventListener('submit', (e) => {
+      if (value('amount') === 'custom' && !customOk()) {
+        e.preventDefault();
+        show('amount');
+        custom.focus();
+        return;
+      }
+      go.disabled = true; // one click, one checkout
+      go.textContent = 'Opening Stripe…';
+    });
+    // The Back button can restore the page as it was left.
+    window.addEventListener('pageshow', () => { go.disabled = false; update(); });
+
+    const status = new URLSearchParams(location.search).get('status');
+    if (status) {
+      show(status);
+      history.replaceState(null, '', location.pathname);
+    }
+  </script>
+
+  <style>
+    .sup { max-width: 980px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px 56px; padding-top: 8px; align-items: start; }
+    .sup-intro img { display: block; width: 132px; height: 132px; border-radius: 50%; margin-bottom: 20px; }
+    .sup-intro h1 { font-family: var(--display); text-transform: uppercase; font-size: clamp(2.3rem, 5vw, 3.2rem); line-height: 1; margin: 0 0 18px; }
+    .sup-intro p { color: var(--muted); margin: 0 0 14px; }
+    .sup-intro p:first-of-type { color: var(--text); }
+    .sup-form { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; }
+    fieldset { border: 0; margin: 0 0 20px; padding: 0; min-width: 0; display: grid; gap: 10px; }
+    legend, .sup-custom label { font-size: 0.88rem; font-weight: 600; margin-bottom: 8px; padding: 0; }
+    .sup-seg { grid-template-columns: 1fr 1fr; }
+    .sup-amounts { grid-template-columns: 1fr 1fr; }
+    fieldset label { position: relative; cursor: pointer; }
+    fieldset input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+    fieldset span { display: block; text-align: center; padding: 11px 8px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg); font-size: 0.92rem; line-height: 1.35; }
+    .sup-amounts span { color: var(--muted); }
+    .sup-amounts b { display: block; color: var(--text); font-size: 1.3rem; }
+    fieldset label:hover span { border-color: var(--muted); }
+    fieldset input:checked + span { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--bg)); }
+    fieldset input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .sup-custom { margin-bottom: 20px; }
+    .sup-custom label { display: block; }
+    .sup-form:not(:has([value="custom"]:checked)) .sup-custom { display: none; }
+    .sup-form:not(:has([value="monthly"]:checked)) .sup-monthly { display: none; }
+    .sup-money { display: flex; align-items: center; gap: 8px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg); padding: 0 14px; }
+    .sup-money:focus-within { border-color: var(--accent); }
+    .sup-money input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--text); font: inherit; font-size: 1.1rem; padding: 11px 0; }
+    .sup-go { width: 100%; justify-content: center; text-align: center; font-size: 1.05rem; cursor: pointer; }
+    .sup-go:disabled { opacity: 0.65; cursor: default; }
+    .sup-terms { font-size: 0.85rem; line-height: 1.55; color: var(--muted); margin: 14px 0 0; }
+    .sup-monthly { color: var(--text); }
+    .sup-notice { margin: 0 0 20px; padding: 11px 14px; border: 1px solid var(--d-hazmat); border-radius: var(--radius); font-size: 0.92rem; line-height: 1.5; }
+    .sup-more a, .sup-terms a { color: var(--accent-2); }
+    .sup-more { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 8px 0 0; font-size: 0.92rem; }
+    @media (max-width: 800px) {
+      .sup { grid-template-columns: 1fr; padding-top: 0; }
+      .sup-intro img { width: 88px; height: 88px; margin-bottom: 14px; }
+      .sup-form { padding: 18px; }
+    }
+  </style>
+</Base>

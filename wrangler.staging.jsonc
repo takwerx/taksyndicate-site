@@ -1,0 +1,24 @@
+{
+  // Test copy of the site, for Stripe test mode. It has its own Worker and a workers.dev address,
+  // and it never touches the live domain. Deploy by hand:
+  //   npx astro build && npx wrangler deploy -c wrangler.staging.jsonc
+  //   npx wrangler secret put STRIPE_SECRET_KEY -c wrangler.staging.jsonc   (test key only)
+  "name": "taksyndicate-site-staging",
+  "compatibility_date": "2026-08-23",
+  "main": "worker/index.js",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "vars": {
+    "STRIPE_MODE": "test",
+    // Test-mode Customer Portal login link, https://billing.stripe.com/p/login/test_...
+    "STRIPE_PORTAL_URL": ""
+  },
+  "ratelimits": [
+    { "name": "SUPPORT_LIMIT", "namespace_id": "1003", "simple": { "limit": 20, "period": 60 } }
+  ],
+  "observability": { "enabled": true }
+}

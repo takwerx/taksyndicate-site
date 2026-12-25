@@ -67,5 +67,8 @@ jobs:
       - name: Build site
         run: npx astro build
 
+      - name: Test the support payments code
+        run: node --test worker/support.test.mjs
+
       - name: Check the built pages
         run: node scripts/check-dist.mjs
