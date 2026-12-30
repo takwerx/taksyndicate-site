@@ -72,7 +72,7 @@ leave them alone.
 
 | | |
 |---|---|
-| **Platform** | Ubuntu 22.04 LTS, Rocky Linux / RHEL 9, or ARM64 |
+| **Platform** | Ubuntu 22.04/24.04 LTS, Rocky Linux / RHEL 9, or ARM64 |
 | **Access** | Root |
 | **RAM** | 8 GB+ for TAK Server; more for the full stack |
 | **Disk** | 50 GB+ recommended (a full deployment sits around 26 GB before data) |
